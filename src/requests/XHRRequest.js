@@ -1,11 +1,15 @@
 class XHRRequest {
 
-    get(url) {
+    constructor(baseURL) {
+        this.baseURL = baseURL;
+    }
+
+    get(endpoint) {
         return new Promise((resolve, reject) => {
 
             const xhr = new XMLHttpRequest();
 
-            xhr.open('GET', url, true);
+            xhr.open('GET', `${this.baseURL}${endpoint}`, true);
 
             xhr.onload = () => {
                 const response = JSON.parse(xhr.responseText);
