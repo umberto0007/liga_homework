@@ -1,7 +1,7 @@
 class XHRRequest {
 
     constructor(baseURL) {
-        this.baseURL = baseURL;
+        this._baseUrl = baseURL;
     }
 
     get(endpoint) {
@@ -9,7 +9,7 @@ class XHRRequest {
 
             const xhr = new XMLHttpRequest();
 
-            xhr.open('GET', `${this.baseURL}${endpoint}`, true);
+            xhr.open('GET', `${this._baseUrl}${endpoint}`, true);
 
             xhr.onload = () => {
                 const response = JSON.parse(xhr.responseText);
